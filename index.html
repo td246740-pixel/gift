@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Подарок для тебя!</title>
+    <style>
+        body, html {
+            margin: 0; padding: 0; width: 100%; height: 100%;
+            background-color: #000; color: #fff;
+            display: flex; justify-content: center; align-items: center;
+            font-family: Arial, sans-serif; overflow: hidden;
+        }
+        #start-btn {
+            padding: 20px 40px; font-size: 24px; font-weight: bold;
+            background-color: #ff0055; color: white; border: none;
+            border-radius: 15px; cursor: pointer;
+        }
+        #scare-img {
+            display: none; width: 100vw; height: 100vh; object-fit: cover;
+        }
+    </style>
+</head>
+<body>
+
+    <button id="start-btn">Нажми, чтобы открыть 🎁</button>
+    <img id="scare-img" src="scare.jpg" alt="">
+    <audio id="scare-sound" src="scream.mp3" preload="auto"></audio>
+
+    <script>
+        const btn = document.getElementById('start-btn');
+        const img = document.getElementById('scare-img');
+        const sound = document.getElementById('scare-sound');
+
+        btn.addEventListener('click', () => {
+            btn.style.display = 'none';
+            img.style.display = 'block';
+            sound.volume = 1.0;
+            sound.play();
+            
+            if (document.documentElement.requestFullscreen) {
+                document.documentElement.requestFullscreen().catch(() => {});
+            }
+        });
+    </script>
+</body>
+</html>
